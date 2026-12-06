@@ -5,6 +5,7 @@ namespace App\Models;
 use App\Models\Concerns\Searchable;
 use App\Observers\CatalogCacheObserver;
 use Illuminate\Database\Eloquent\Attributes\ObservedBy;
+use Illuminate\Database\Eloquent\Attributes\Scope;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -45,7 +46,8 @@ class Product extends Model
         });
     }
 
-    public function scopefilter(Builder $query, array $filters): void
+    #[Scope]
+    protected function filter(Builder $query, array $filters): void
     {
         $search = ($filters['search'] ?? null);
         $categoryId = ($filters['category_id'] ?? null);

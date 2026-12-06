@@ -45,6 +45,7 @@
             "@php -r \"file_exists('.env') || copy('.env.example', '.env');\"",
             "@php artisan key:generate",
             "@php artisan jwt:secret --no-interaction",
+            "@php artisan storage:link",
             "@php artisan migrate --force"
         ],
         "dev": [

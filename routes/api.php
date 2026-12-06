@@ -3,6 +3,7 @@
 use App\Http\Controllers\Api\AuthController;
 use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\PasswordResetController;
+use App\Http\Controllers\Api\ProductController;
 use Illuminate\Support\Facades\Route;
 
 Route::prefix('auth')->group(function (): void {
@@ -33,5 +34,12 @@ Route::middleware(['auth:api', 'token.valid', 'throttle:api'])->group(function (
         Route::delete('/{category}/force', 'forceDestroy')->withTrashed()->name('categories.force-destroy');
     });
 
-    Route::apiResource('categories', CategoryController::class);
+    Route::prefix('products')->controller(ProductController::class)->group(function (): void {
+        Route::get('/trashed', 'trashed')->name('products.trashed');
+        Route::post('/{product}/restore', 'restore')->withTrashed()->name('products.restore');
+        Route::delete('/{product}/force', 'forceDestroy')->withTrashed()->name('products.force-destroy');
+    });
+
+    Route::apiResource('categories', CategoryController::class)->where(['category' => '[0-9]+']);
+    Route::apiResource('products', ProductController::class)->where(['product' => '[0-9]+']);
 });
