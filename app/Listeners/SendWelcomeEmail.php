@@ -4,7 +4,6 @@ namespace App\Listeners;
 
 use App\Mail\WelcomeEmail;
 use Illuminate\Auth\Events\Registered;
-use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Contracts\Queue\ShouldQueueAfterCommit;
 use Illuminate\Queue\Attributes\Backoff;
 use Illuminate\Queue\Attributes\DeleteWhenMissingModels;
@@ -17,7 +16,7 @@ use Throwable;
 #[Tries(3)]
 #[Backoff(10, 60, 300)]
 #[DeleteWhenMissingModels]
-class SendWelcomeEmail implements ShouldQueue, ShouldQueueAfterCommit
+class SendWelcomeEmail implements ShouldQueueAfterCommit
 {
     use InteractsWithQueue;
 

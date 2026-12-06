@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\UserRole;
+use App\Notifications\ResetPasswordNotification;
 use Database\Factories\UserFactory;
 use Illuminate\Auth\AuthenticationException;
 use Illuminate\Database\Eloquent\Casts\Attribute;
@@ -72,6 +73,11 @@ class User extends Authenticatable implements JWTSubject
             'token_version' => ((int) $this->token_version) + 1,
             'remember_token' => Str::random(60),
         ])->save();
+    }
+
+    public function sendPasswordResetNotification($token): void
+    {
+        $this->notify(new ResetPasswordNotification($token));
     }
 
     public function getJWTIdentifier(): mixed
