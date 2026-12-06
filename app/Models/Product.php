@@ -2,6 +2,9 @@
 
 namespace App\Models;
 
+use App\Models\Concerns\Searchable;
+use App\Observers\CatalogCacheObserver;
+use Illuminate\Database\Eloquent\Attributes\ObservedBy;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -10,6 +13,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Facades\Storage;
 
+#[ObservedBy(CatalogCacheObserver::class)]
 class Product extends Model
 {
     use HasFactory, SoftDeletes, Searchable;

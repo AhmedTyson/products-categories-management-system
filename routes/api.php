@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Api\AuthController;
+use App\Http\Controllers\Api\CategoryController;
 use App\Http\Controllers\Api\PasswordResetController;
 use Illuminate\Support\Facades\Route;
 
@@ -26,4 +27,11 @@ Route::middleware(['auth:api', 'token.valid', 'throttle:api'])->group(function (
         Route::patch('/password', 'changePassword')->name('user.change-password');
     });
 
+    Route::prefix('categories')->controller(CategoryController::class)->group(function (): void {
+        Route::get('/trashed', 'trashed')->name('categories.trashed');
+        Route::post('/{category}/restore', 'restore')->withTrashed()->name('categories.restore');
+        Route::delete('/{category}/force', 'forceDestroy')->withTrashed()->name('categories.force-destroy');
+    });
+
+    Route::apiResource('categories', CategoryController::class);
 });
