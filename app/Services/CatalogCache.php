@@ -18,7 +18,17 @@ class CatalogCache
             now()->addMinutes((int) config('catalog.cache.stale', 15)),
         ];
 
-        return Cache::flexible('catalog:v'.(int) Cache::get(self::VERSION_KEY, 0).':'.$key, $window, $resolver);
+        return Cache::flexible(
+            'catalog:v'.(int) Cache::get(self::VERSION_KEY, 0).':'.$key,
+            $window,
+            fn (): array => $this->plain($resolver()),
+        );
+    }
+
+    
+    private function plain(array $value): array
+    {
+        return json_decode(json_encode($value, JSON_THROW_ON_ERROR), true, 512, JSON_THROW_ON_ERROR);
     }
 
     public function key(string $entity, array $parts): string
