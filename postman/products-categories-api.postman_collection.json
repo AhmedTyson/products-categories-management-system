@@ -1,0 +1,2623 @@
+{
+  "info": {
+    "name": "Products & Category Management API",
+    "description": "RESTful Laravel API for Products & Category Management with JWT Authentication, RBAC (Admin/User), and Laravel Mail integration. Updates accept PUT or PATCH.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://127.0.0.1:8000/api",
+      "type": "string"
+    },
+    {
+      "key": "access_token",
+      "value": "",
+      "type": "string"
+    },
+    {
+      "key": "category_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "product_id",
+      "value": "1",
+      "type": "string"
+    },
+    {
+      "key": "reset_token",
+      "value": "",
+      "type": "string"
+    }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      {
+        "key": "token",
+        "value": "{{access_token}}",
+        "type": "string"
+      }
+    ]
+  },
+  "item": [
+    {
+      "name": "Auth",
+      "item": [
+        {
+          "name": "Register",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json && json.data && json.data.access_token) {",
+                  "    pm.collectionVariables.set('access_token', json.data.access_token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Jane Doe\",\n  \"email\": \"jane@example.com\",\n  \"password\": \"StrongPass@123\",\n  \"password_confirmation\": \"StrongPass@123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/register",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "register"]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Jane Doe\",\n  \"email\": \"jane@example.com\",\n  \"password\": \"StrongPass@123\",\n  \"password_confirmation\": \"StrongPass@123\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/auth/register",
+                  "host": ["{{base_url}}"],
+                  "path": ["auth", "register"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"User registered successfully.\",\n  \"data\": {\n    \"user\": {\n      \"id\": 121,\n      \"name\": \"Jane Doe\",\n      \"email\": \"jane@example.com\",\n      \"role\": \"user\",\n      \"email_verified_at\": null,\n      \"created_at\": \"2026-12-08T13:37:11.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:11.000000Z\"\n    },\n    \"access_token\": \"<access_token>\",\n    \"token_type\": \"bearer\",\n    \"expires_in\": 3600\n  }\n}"
+            },
+            {
+              "name": "422 Duplicate email",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Jane Doe\",\n  \"email\": \"jane@example.com\",\n  \"password\": \"StrongPass@123\",\n  \"password_confirmation\": \"StrongPass@123\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/auth/register",
+                  "host": ["{{base_url}}"],
+                  "path": ["auth", "register"]
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"message\": \"The email has already been taken.\",\n  \"errors\": {\n    \"email\": [\n      \"The email has already been taken.\"\n    ]\n  }\n}"
+            },
+            {
+              "name": "422 Invalid body",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Jane Doe\",\n  \"email\": \"jane@example.com\",\n  \"password\": \"StrongPass@123\",\n  \"password_confirmation\": \"StrongPass@123\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/auth/register",
+                  "host": ["{{base_url}}"],
+                  "path": ["auth", "register"]
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"message\": \"The name field is required. (and 6 more errors)\",\n  \"errors\": {\n    \"name\": [\n      \"The name field is required.\"\n    ],\n    \"email\": [\n      \"The email field must be a valid email address.\"\n    ],\n    \"password\": [\n      \"The password field confirmation does not match.\",\n      \"The password field must be at least 8 characters.\",\n      \"The password field must contain at least one uppercase and one lowercase letter.\",\n      \"The password field must contain at least one symbol.\",\n      \"The password field must contain at least one number.\"\n    ]\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login (Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json && json.data && json.data.access_token) {",
+                  "    pm.collectionVariables.set('access_token', json.data.access_token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"Admin@1234\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"Admin@1234\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/auth/login",
+                  "host": ["{{base_url}}"],
+                  "path": ["auth", "login"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Login successful.\",\n  \"data\": {\n    \"user\": {\n      \"id\": 1,\n      \"name\": \"Admin User\",\n      \"email\": \"admin@example.com\",\n      \"role\": \"admin\",\n      \"email_verified_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    \"access_token\": \"<access_token>\",\n    \"token_type\": \"bearer\",\n    \"expires_in\": 3600\n  }\n}"
+            },
+            {
+              "name": "401 Wrong password",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"Admin@1234\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/auth/login",
+                  "host": ["{{base_url}}"],
+                  "path": ["auth", "login"]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"message\": \"Invalid credentials.\"\n}"
+            },
+            {
+              "name": "422 Missing password",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"Admin@1234\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/auth/login",
+                  "host": ["{{base_url}}"],
+                  "path": ["auth", "login"]
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"message\": \"The password field is required.\",\n  \"errors\": {\n    \"password\": [\n      \"The password field is required.\"\n    ]\n  }\n}"
+            },
+            {
+              "name": "429 Too many failed attempts",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"Admin@1234\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/auth/login",
+                  "host": ["{{base_url}}"],
+                  "path": ["auth", "login"]
+                }
+              },
+              "status": "Too Many Requests",
+              "code": 429,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "Retry-After",
+                  "value": "59"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"message\": \"Too many requests. Please try again later.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Login (Regular User)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json && json.data && json.data.access_token) {",
+                  "    pm.collectionVariables.set('access_token', json.data.access_token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"User@1234\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/login",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "login"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"user@example.com\",\n  \"password\": \"User@1234\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/auth/login",
+                  "host": ["{{base_url}}"],
+                  "path": ["auth", "login"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Login successful.\",\n  \"data\": {\n    \"user\": {\n      \"id\": 2,\n      \"name\": \"Regular User\",\n      \"email\": \"user@example.com\",\n      \"role\": \"user\",\n      \"email_verified_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    \"access_token\": \"<access_token>\",\n    \"token_type\": \"bearer\",\n    \"expires_in\": 3600\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Refresh Token",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json && json.data && json.data.access_token) {",
+                  "    pm.collectionVariables.set('access_token', json.data.access_token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/refresh",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "refresh"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/auth/refresh",
+                  "host": ["{{base_url}}"],
+                  "path": ["auth", "refresh"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Token refreshed successfully.\",\n  \"data\": {\n    \"user\": {\n      \"id\": 1,\n      \"name\": \"Admin User\",\n      \"email\": \"admin@example.com\",\n      \"role\": \"admin\",\n      \"email_verified_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    \"access_token\": \"<access_token>\",\n    \"token_type\": \"bearer\",\n    \"expires_in\": 3600\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Forgot Password",
+          "description": "Sends a reset link when the address exists. The local mailer writes to the log, so the raw token is in storage/logs/laravel.log under a subject like 'Reset Password Notification - Products & Category Management'. Copy that token into the {{reset_token}} collection variable; Postman does not fill it for you.",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"user@example.com\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/forgot-password",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "forgot-password"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"email\": \"user@example.com\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/auth/forgot-password",
+                  "host": ["{{base_url}}"],
+                  "path": ["auth", "forgot-password"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"If an account exists for that email address, a password reset link has been sent.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Reset Password",
+          "description": "Consumes the token held in {{reset_token}}. Paste the token you copied from storage/logs/laravel.log, and keep the email the same address you requested the reset for.",
+          "request": {
+            "auth": {
+              "type": "noauth"
+            },
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"token\": \"{{reset_token}}\",\n  \"email\": \"user@example.com\",\n  \"password\": \"ResetPass@123\",\n  \"password_confirmation\": \"ResetPass@123\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/auth/reset-password",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "reset-password"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "auth": {
+                  "type": "noauth"
+                },
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"token\": \"{{reset_token}}\",\n  \"email\": \"user@example.com\",\n  \"password\": \"ResetPass@123\",\n  \"password_confirmation\": \"ResetPass@123\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/auth/reset-password",
+                  "host": ["{{base_url}}"],
+                  "path": ["auth", "reset-password"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Your password has been reset.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/auth/logout",
+              "host": ["{{base_url}}"],
+              "path": ["auth", "logout"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/auth/logout",
+                  "host": ["{{base_url}}"],
+                  "path": ["auth", "logout"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Logged out successfully.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Change Password (PATCH /user/password)",
+          "description": "Changes the signed-in user's password and returns a fresh token pair; the user's other sessions end.",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json && json.data && json.data.access_token) {",
+                  "    pm.collectionVariables.set('access_token', json.data.access_token);",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"old_password\": \"User@1234\",\n  \"password\": \"NewUser@1234\",\n  \"password_confirmation\": \"NewUser@1234\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/user/password",
+              "host": ["{{base_url}}"],
+              "path": ["user", "password"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"old_password\": \"User@1234\",\n  \"password\": \"NewUser@1234\",\n  \"password_confirmation\": \"NewUser@1234\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/user/password",
+                  "host": ["{{base_url}}"],
+                  "path": ["user", "password"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Password changed successfully.\",\n  \"data\": {\n    \"user\": {\n      \"id\": 2,\n      \"name\": \"Regular User\",\n      \"email\": \"user@example.com\",\n      \"role\": \"user\",\n      \"email_verified_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:13.000000Z\"\n    },\n    \"access_token\": \"<access_token>\",\n    \"token_type\": \"bearer\",\n    \"expires_in\": 3600\n  }\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Categories",
+      "item": [
+        {
+          "name": "List Categories",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/categories?per_page=15",
+              "host": ["{{base_url}}"],
+              "path": ["categories"],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "15"
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "sort_by",
+                  "value": "name",
+                  "disabled": true
+                },
+                {
+                  "key": "sort_dir",
+                  "value": "asc",
+                  "description": "Lowercase only: asc or desc.",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/categories?per_page=15",
+                  "host": ["{{base_url}}"],
+                  "path": ["categories"],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "15"
+                    },
+                    {
+                      "key": "search",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sort_by",
+                      "value": "name",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sort_dir",
+                      "value": "asc",
+                      "description": "Lowercase only: asc or desc.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "cursor",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Categories retrieved successfully.\",\n  \"data\": [\n    {\n      \"id\": 12,\n      \"name\": \"Tools & Hardware\",\n      \"description\": \"Hand tools, power tool accessories, and workshop hardware.\",\n      \"products_count\": 0,\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    {\n      \"id\": 11,\n      \"name\": \"Garden & Outdoor\",\n      \"description\": \"Planters, hand tools, and furniture for balconies and gardens.\",\n      \"products_count\": 0,\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    {\n      \"id\": 10,\n      \"name\": \"Grocery\",\n      \"description\": \"Pantry staples, coffee, snacks, and household food basics.\",\n      \"products_count\": 0,\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    {\n      \"id\": 9,\n      \"name\": \"Pet Supplies\",\n      \"description\": \"Food, bedding, and enrichment for dogs, cats, and small pets.\",\n      \"products_count\": 10,\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    {\n      \"id\": 8,\n      \"name\": \"Office Supplies\",\n      \"description\": \"Notebooks, pens, desk organisers, and printer consumables.\",\n      \"products_count\": 10,\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    {\n      \"id\": 7,\n      \"name\": \"Toys & Games\",\n      \"description\": \"Board games, building sets, and gifts for children of every age.\",\n      \"products_count\": 10,\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    {\n      \"id\": 6,\n      \"name\": \"Beauty & Personal Care\",\n      \"description\": \"Skincare, haircare, and grooming products for daily routines.\",\n      \"products_count\": 10,\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    {\n      \"id\": 5,\n      \"name\": \"Sports & Outdoors\",\n      \"description\": \"Training equipment, outdoor gear, and fitness accessories.\",\n      \"products_count\": 10,\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    {\n      \"id\": 4,\n      \"name\": \"Home & Kitchen\",\n      \"description\": \"Cookware, small appliances, storage, and everyday home essentials.\",\n      \"products_count\": 10,\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    {\n      \"id\": 3,\n      \"name\": \"Books\",\n      \"description\": \"Fiction, non-fiction, and technical titles in print and paperback.\",\n      \"products_count\": 10,\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    {\n      \"id\": 2,\n      \"name\": \"Clothing\",\n      \"description\": \"Everyday apparel, outerwear, and footwear for men and women.\",\n      \"products_count\": 10,\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    {\n      \"id\": 1,\n      \"name\": \"Electronics\",\n      \"description\": \"Phones, computers, audio gear, and the cables and chargers that keep them running.\",\n      \"products_count\": 10,\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    }\n  ],\n  \"meta\": {\n    \"path\": \"/api/categories\",\n    \"per_page\": 15,\n    \"next_cursor\": null,\n    \"next_page_url\": null,\n    \"prev_cursor\": null,\n    \"prev_page_url\": null\n  }\n}"
+            },
+            {
+              "name": "401 No token",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/categories?per_page=15",
+                  "host": ["{{base_url}}"],
+                  "path": ["categories"],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "15"
+                    },
+                    {
+                      "key": "search",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sort_by",
+                      "value": "name",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sort_dir",
+                      "value": "asc",
+                      "description": "Lowercase only: asc or desc.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "cursor",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "WWW-Authenticate",
+                  "value": "Bearer"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"message\": \"Unauthenticated.\"\n}"
+            },
+            {
+              "name": "401 Revoked token",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/categories?per_page=15",
+                  "host": ["{{base_url}}"],
+                  "path": ["categories"],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "15"
+                    },
+                    {
+                      "key": "search",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sort_by",
+                      "value": "name",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sort_dir",
+                      "value": "asc",
+                      "description": "Lowercase only: asc or desc.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "cursor",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "Unauthorized",
+              "code": 401,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "WWW-Authenticate",
+                  "value": "Bearer"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"message\": \"Unauthenticated.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Show Category",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/categories/{{category_id}}?include=products",
+              "host": ["{{base_url}}"],
+              "path": ["categories", "{{category_id}}"],
+              "query": [
+                {
+                  "key": "include",
+                  "value": "products"
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/categories/{{category_id}}?include=products",
+                  "host": ["{{base_url}}"],
+                  "path": ["categories", "{{category_id}}"],
+                  "query": [
+                    {
+                      "key": "include",
+                      "value": "products"
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Category retrieved successfully.\",\n  \"data\": {\n    \"id\": 13,\n    \"name\": \"Gaming\",\n    \"description\": \"Consoles, controllers, headsets, and PC gaming accessories.\",\n    \"products_count\": 0,\n    \"products\": [],\n    \"created_at\": \"2026-12-08T13:37:17.000000Z\",\n    \"updated_at\": \"2026-12-08T13:37:17.000000Z\"\n  }\n}"
+            },
+            {
+              "name": "404 Not found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/categories/{{category_id}}?include=products",
+                  "host": ["{{base_url}}"],
+                  "path": ["categories", "{{category_id}}"],
+                  "query": [
+                    {
+                      "key": "include",
+                      "value": "products"
+                    }
+                  ]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"message\": \"Resource not found.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Category (Admin)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json && json.data && json.data.id) {",
+                  "    pm.collectionVariables.set('category_id', String(json.data.id));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Gaming\",\n  \"description\": \"Consoles, controllers, headsets, and PC gaming accessories.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/categories",
+              "host": ["{{base_url}}"],
+              "path": ["categories"]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Gaming\",\n  \"description\": \"Consoles, controllers, headsets, and PC gaming accessories.\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/categories",
+                  "host": ["{{base_url}}"],
+                  "path": ["categories"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Category created successfully.\",\n  \"data\": {\n    \"id\": 13,\n    \"name\": \"Gaming\",\n    \"description\": \"Consoles, controllers, headsets, and PC gaming accessories.\",\n    \"products_count\": 0,\n    \"created_at\": \"2026-12-08T13:37:17.000000Z\",\n    \"updated_at\": \"2026-12-08T13:37:17.000000Z\"\n  }\n}"
+            },
+            {
+              "name": "422 Duplicate name",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Gaming\",\n  \"description\": \"Consoles, controllers, headsets, and PC gaming accessories.\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/categories",
+                  "host": ["{{base_url}}"],
+                  "path": ["categories"]
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"message\": \"The name has already been taken.\",\n  \"errors\": {\n    \"name\": [\n      \"The name has already been taken.\"\n    ]\n  }\n}"
+            },
+            {
+              "name": "403 Regular user",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"name\": \"Gaming\",\n  \"description\": \"Consoles, controllers, headsets, and PC gaming accessories.\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/categories",
+                  "host": ["{{base_url}}"],
+                  "path": ["categories"]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"message\": \"You are not authorized to perform this action.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Category (Admin - PUT)",
+          "description": "PUT and PATCH reach the same handler with the same partial-update rules, so a body with one field is valid for either verb.",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Partially updated category description.\"\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/categories/{{category_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["categories", "{{category_id}}"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "PUT",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"description\": \"Partially updated category description.\"\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/categories/{{category_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["categories", "{{category_id}}"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Category updated successfully.\",\n  \"data\": {\n    \"id\": 13,\n    \"name\": \"Gaming\",\n    \"description\": \"Partially updated category description.\",\n    \"products_count\": 0,\n    \"created_at\": \"2026-12-08T13:37:17.000000Z\",\n    \"updated_at\": \"2026-12-08T13:37:17.000000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Category (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/categories/{{category_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["categories", "{{category_id}}"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/categories/{{category_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["categories", "{{category_id}}"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Category deleted successfully.\"\n}"
+            },
+            {
+              "name": "200 OK (again, before force)",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/categories/{{category_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["categories", "{{category_id}}"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Category deleted successfully.\"\n}"
+            },
+            {
+              "name": "409 Category still holds products",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/categories/{{category_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["categories", "{{category_id}}"]
+                }
+              },
+              "status": "Conflict",
+              "code": 409,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"message\": \"Cannot delete category because it still has 10 products.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "List Trashed Categories (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/categories/trashed?per_page=15",
+              "host": ["{{base_url}}"],
+              "path": ["categories", "trashed"],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "15"
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/categories/trashed?per_page=15",
+                  "host": ["{{base_url}}"],
+                  "path": ["categories", "trashed"],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "15"
+                    },
+                    {
+                      "key": "cursor",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Trashed categories retrieved successfully.\",\n  \"data\": [\n    {\n      \"id\": 13,\n      \"name\": \"Gaming\",\n      \"description\": \"Partially updated category description.\",\n      \"products_count\": 0,\n      \"created_at\": \"2026-12-08T13:37:17.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:17.000000Z\",\n      \"deleted_at\": \"2026-12-08T13:37:17.000000Z\"\n    }\n  ],\n  \"meta\": {\n    \"path\": \"/api/categories/trashed\",\n    \"per_page\": 15,\n    \"next_cursor\": null,\n    \"next_page_url\": null,\n    \"prev_cursor\": null,\n    \"prev_page_url\": null\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Restore Category (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/categories/{{category_id}}/restore",
+              "host": ["{{base_url}}"],
+              "path": ["categories", "{{category_id}}", "restore"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/categories/{{category_id}}/restore",
+                  "host": ["{{base_url}}"],
+                  "path": ["categories", "{{category_id}}", "restore"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Category restored successfully.\",\n  \"data\": {\n    \"id\": 13,\n    \"name\": \"Gaming\",\n    \"description\": \"Partially updated category description.\",\n    \"products_count\": 0,\n    \"created_at\": \"2026-12-08T13:37:17.000000Z\",\n    \"updated_at\": \"2026-12-08T13:37:17.000000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Force Delete Category (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/categories/{{category_id}}/force",
+              "host": ["{{base_url}}"],
+              "path": ["categories", "{{category_id}}", "force"]
+            }
+          },
+          "response": [
+            {
+              "name": "422 Not deleted yet",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/categories/{{category_id}}/force",
+                  "host": ["{{base_url}}"],
+                  "path": ["categories", "{{category_id}}", "force"]
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"message\": \"Category is not deleted.\"\n}"
+            },
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/categories/{{category_id}}/force",
+                  "host": ["{{base_url}}"],
+                  "path": ["categories", "{{category_id}}", "force"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Category deleted successfully.\"\n}"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Products",
+      "item": [
+        {
+          "name": "List Products",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/products?per_page=15",
+              "host": ["{{base_url}}"],
+              "path": ["products"],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "15"
+                },
+                {
+                  "key": "category_id",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "search",
+                  "value": "",
+                  "disabled": true
+                },
+                {
+                  "key": "min_price",
+                  "value": "10",
+                  "disabled": true
+                },
+                {
+                  "key": "max_price",
+                  "value": "500",
+                  "disabled": true
+                },
+                {
+                  "key": "in_stock",
+                  "value": "1",
+                  "disabled": true
+                },
+                {
+                  "key": "sort_by",
+                  "value": "price",
+                  "disabled": true
+                },
+                {
+                  "key": "sort_dir",
+                  "value": "asc",
+                  "description": "Lowercase only: asc or desc.",
+                  "disabled": true
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/products?per_page=15",
+                  "host": ["{{base_url}}"],
+                  "path": ["products"],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "15"
+                    },
+                    {
+                      "key": "category_id",
+                      "value": "1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "search",
+                      "value": "",
+                      "disabled": true
+                    },
+                    {
+                      "key": "min_price",
+                      "value": "10",
+                      "disabled": true
+                    },
+                    {
+                      "key": "max_price",
+                      "value": "500",
+                      "disabled": true
+                    },
+                    {
+                      "key": "in_stock",
+                      "value": "1",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sort_by",
+                      "value": "price",
+                      "disabled": true
+                    },
+                    {
+                      "key": "sort_dir",
+                      "value": "asc",
+                      "description": "Lowercase only: asc or desc.",
+                      "disabled": true
+                    },
+                    {
+                      "key": "cursor",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Products retrieved successfully.\",\n  \"data\": [\n    {\n      \"id\": 90,\n      \"name\": \"Slow Feeder Bowl\",\n      \"description\": \"Maze-pattern bowl that slows eating and helps prevent bloating.\",\n      \"price\": \"14.00\",\n      \"stock_quantity\": 150,\n      \"image\": null,\n      \"image_url\": null,\n      \"category_id\": 9,\n      \"category\": {\n        \"id\": 9,\n        \"name\": \"Pet Supplies\",\n        \"description\": \"Food, bedding, and enrichment for dogs, cats, and small pets.\",\n        \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n        \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n      },\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    {\n      \"id\": 89,\n      \"name\": \"No-Pull Dog Harness\",\n      \"description\": \"Front-clip harness that discourages pulling, with four adjustment points.\",\n      \"price\": \"34.00\",\n      \"stock_quantity\": 72,\n      \"image\": null,\n      \"image_url\": null,\n      \"category_id\": 9,\n      \"category\": {\n        \"id\": 9,\n        \"name\": \"Pet Supplies\",\n        \"description\": \"Food, bedding, and enrichment for dogs, cats, and small pets.\",\n        \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n        \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n      },\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    {\n      \"id\": 88,\n      \"name\": \"Sisal Cat Scratching Post\",\n      \"description\": \"Sisal-wrapped post with a stable base and a dangling toy.\",\n      \"price\": \"38.00\",\n      \"stock_quantity\": 44,\n      \"image\": null,\n      \"image_url\": null,\n      \"category_id\": 9,\n      \"category\": {\n        \"id\": 9,\n        \"name\": \"Pet Supplies\",\n        \"description\": \"Food, bedding, and enrichment for dogs, cats, and small pets.\",\n        \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n        \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n      },\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    {\n      \"id\": 87,\n      \"name\": \"Timothy Hay, 5 kg\",\n      \"description\": \"Dust-extracted hay for small pets, packed in a ventilated bag.\",\n      \"price\": \"22.00\",\n      \"stock_quantity\": 60,\n      \"image\": null,\n      \"image_url\": null,\n      \"category_id\": 9,\n      \"category\": {\n        \"id\": 9,\n        \"name\": \"Pet Supplies\",\n        \"description\": \"Food, bedding, and enrichment for dogs, cats, and small pets.\",\n        \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n        \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n      },\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    {\n      \"id\": 86,\n      \"name\": \"Reflective Dog Lead\",\n      \"description\": \"Two-metre lead with reflective stitching and a padded handle.\",\n      \"price\": \"24.00\",\n      \"stock_quantity\": 105,\n      \"image\": null,\n      \"image_url\": null,\n      \"category_id\": 9,\n      \"category\": {\n        \"id\": 9,\n        \"name\": \"Pet Supplies\",\n        \"description\": \"Food, bedding, and enrichment for dogs, cats, and small pets.\",\n        \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n        \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n      },\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    {\n      \"id\": 85,\n      \"name\": \"Shallow Ceramic Cat Bowl\",\n      \"description\": \"Wide ceramic bowl that keeps whiskers clear, dishwasher safe.\",\n      \"price\": \"16.00\",\n      \"stock_quantity\": 120,\n      \"image\": null,\n      \"image_url\": null,\n      \"category_id\": 9,\n      \"category\": {\n        \"id\": 9,\n        \"name\": \"Pet Supplies\",\n        \"description\": \"Food, bedding, and enrichment for dogs, cats, and small pets.\",\n        \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n        \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n      },\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    {\n      \"id\": 84,\n      \"name\": \"Clumping Cat Litter, 10 Litre\",\n      \"description\": \"Low-dust clumping litter that forms firm clumps and controls odour.\",\n      \"price\": \"18.00\",\n      \"stock_quantity\": 95,\n      \"image\": null,\n      \"image_url\": null,\n      \"category_id\": 9,\n      \"category\": {\n        \"id\": 9,\n        \"name\": \"Pet Supplies\",\n        \"description\": \"Food, bedding, and enrichment for dogs, cats, and small pets.\",\n        \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n        \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n      },\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    {\n      \"id\": 83,\n      \"name\": \"Braided Rope Tug Toy\",\n      \"description\": \"Cotton rope toy with knots at both ends for tug and fetch.\",\n      \"price\": \"12.00\",\n      \"stock_quantity\": 180,\n      \"image\": null,\n      \"image_url\": null,\n      \"category_id\": 9,\n      \"category\": {\n        \"id\": 9,\n        \"name\": \"Pet Supplies\",\n        \"description\": \"Food, bedding, and enrichment for dogs, cats, and small pets.\",\n        \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n        \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n      },\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    {\n      \"id\": 82,\n      \"name\": \"Orthopaedic Dog Bed\",\n      \"description\": \"Memory foam bed with a washable cover, sized for medium breeds.\",\n      \"price\": \"89.00\",\n      \"stock_quantity\": 26,\n      \"image\": null,\n      \"image_url\": null,\n      \"category_id\": 9,\n      \"category\": {\n        \"id\": 9,\n        \"name\": \"Pet Supplies\",\n        \"description\": \"Food, bedding, and enrichment for dogs, cats, and small pets.\",\n        \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n        \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n      },\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    {\n      \"id\": 81,\n      \"name\": \"Grain-Free Dog Food, 12 kg\",\n      \"description\": \"Salmon and sweet potato kibble for adult dogs, with added glucosamine.\",\n      \"price\": \"64.00\",\n      \"stock_quantity\": 48,\n      \"image\": null,\n      \"image_url\": null,\n      \"category_id\": 9,\n      \"category\": {\n        \"id\": 9,\n        \"name\": \"Pet Supplies\",\n        \"description\": \"Food, bedding, and enrichment for dogs, cats, and small pets.\",\n        \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n        \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n      },\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    {\n      \"id\": 80,\n      \"name\": \"A4 Printer Paper, 500 Sheets\",\n      \"description\": \"80 gsm white copier paper packed in a resealable ream.\",\n      \"price\": \"8.50\",\n      \"stock_quantity\": 400,\n      \"image\": null,\n      \"image_url\": null,\n      \"category_id\": 8,\n      \"category\": {\n        \"id\": 8,\n        \"name\": \"Office Supplies\",\n        \"description\": \"Notebooks, pens, desk organisers, and printer consumables.\",\n        \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n        \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n      },\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    {\n      \"id\": 79,\n      \"name\": \"Weekly Desk Planner Pad\",\n      \"description\": \"Tear-off weekly planner with space for notes and priorities.\",\n      \"price\": \"11.00\",\n      \"stock_quantity\": 190,\n      \"image\": null,\n      \"image_url\": null,\n      \"category_id\": 8,\n      \"category\": {\n        \"id\": 8,\n        \"name\": \"Office Supplies\",\n        \"description\": \"Notebooks, pens, desk organisers, and printer consumables.\",\n        \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n        \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n      },\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    {\n      \"id\": 78,\n      \"name\": \"Heavy Duty Stapler\",\n      \"description\": \"Metal stapler that takes up to 100 sheets, with a rear-loading magazine.\",\n      \"price\": \"28.00\",\n      \"stock_quantity\": 64,\n      \"image\": null,\n      \"image_url\": null,\n      \"category_id\": 8,\n      \"category\": {\n        \"id\": 8,\n        \"name\": \"Office Supplies\",\n        \"description\": \"Notebooks, pens, desk organisers, and printer consumables.\",\n        \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n        \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n      },\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    {\n      \"id\": 77,\n      \"name\": \"Ergonomic Footrest\",\n      \"description\": \"Adjustable footrest with a textured surface and three tilt positions.\",\n      \"price\": \"42.00\",\n      \"stock_quantity\": 56,\n      \"image\": null,\n      \"image_url\": null,\n      \"category_id\": 8,\n      \"category\": {\n        \"id\": 8,\n        \"name\": \"Office Supplies\",\n        \"description\": \"Notebooks, pens, desk organisers, and printer consumables.\",\n        \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n        \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n      },\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    {\n      \"id\": 76,\n      \"name\": \"Thermal Label Printer\",\n      \"description\": \"Label printer for address and file labels, connected over USB.\",\n      \"price\": \"89.00\",\n      \"stock_quantity\": 21,\n      \"image\": null,\n      \"image_url\": null,\n      \"category_id\": 8,\n      \"category\": {\n        \"id\": 8,\n        \"name\": \"Office Supplies\",\n        \"description\": \"Notebooks, pens, desk organisers, and printer consumables.\",\n        \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n        \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n      },\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    }\n  ],\n  \"meta\": {\n    \"path\": \"/api/products\",\n    \"per_page\": 15,\n    \"next_cursor\": \"eyJpZCI6NzYsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0\",\n    \"next_page_url\": \"/api/products?cursor=eyJpZCI6NzYsIl9wb2ludHNUb05leHRJdGVtcyI6dHJ1ZX0\",\n    \"prev_cursor\": null,\n    \"prev_page_url\": null\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Show Product",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/products/{{product_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["products", "{{product_id}}"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/products/{{product_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["products", "{{product_id}}"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Product retrieved successfully.\",\n  \"data\": {\n    \"id\": 91,\n    \"name\": \"Ergonomic Wireless Mouse\",\n    \"description\": \"Rechargeable precision mouse with multi-device Bluetooth.\",\n    \"price\": \"79.99\",\n    \"stock_quantity\": 50,\n    \"image\": null,\n    \"image_url\": null,\n    \"category_id\": 1,\n    \"category\": {\n      \"id\": 1,\n      \"name\": \"Electronics\",\n      \"description\": \"Phones, computers, audio gear, and the cables and chargers that keep them running.\",\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    \"created_at\": \"2026-12-08T13:37:18.000000Z\",\n    \"updated_at\": \"2026-12-08T13:37:18.000000Z\"\n  }\n}"
+            },
+            {
+              "name": "404 Not found",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/products/{{product_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["products", "{{product_id}}"]
+                }
+              },
+              "status": "Not Found",
+              "code": 404,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"message\": \"Resource not found.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Create Product (Admin - Multipart with Image)",
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const json = pm.response.json();",
+                  "if (json && json.data && json.data.id) {",
+                  "    pm.collectionVariables.set('product_id', String(json.data.id));",
+                  "}"
+                ]
+              }
+            }
+          ],
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "name",
+                  "value": "Ergonomic Wireless Mouse",
+                  "type": "text"
+                },
+                {
+                  "key": "description",
+                  "value": "Rechargeable precision mouse with multi-device Bluetooth.",
+                  "type": "text"
+                },
+                {
+                  "key": "price",
+                  "value": "79.99",
+                  "type": "text"
+                },
+                {
+                  "key": "stock_quantity",
+                  "value": "50",
+                  "type": "text"
+                },
+                {
+                  "key": "category_id",
+                  "value": "{{category_id}}",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "description": "jpg, jpeg, png or webp, up to 2 MB and 4096x4096. Pick a file here, or leave it empty to create the product without an image.",
+                  "src": ""
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/products",
+              "host": ["{{base_url}}"],
+              "path": ["products"]
+            }
+          },
+          "response": [
+            {
+              "name": "201 Created",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "name",
+                      "value": "Ergonomic Wireless Mouse",
+                      "type": "text"
+                    },
+                    {
+                      "key": "description",
+                      "value": "Rechargeable precision mouse with multi-device Bluetooth.",
+                      "type": "text"
+                    },
+                    {
+                      "key": "price",
+                      "value": "79.99",
+                      "type": "text"
+                    },
+                    {
+                      "key": "stock_quantity",
+                      "value": "50",
+                      "type": "text"
+                    },
+                    {
+                      "key": "category_id",
+                      "value": "{{category_id}}",
+                      "type": "text"
+                    },
+                    {
+                      "key": "image",
+                      "type": "file",
+                      "src": ""
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}/products",
+                  "host": ["{{base_url}}"],
+                  "path": ["products"]
+                }
+              },
+              "status": "Created",
+              "code": 201,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Product created successfully.\",\n  \"data\": {\n    \"id\": 92,\n    \"name\": \"Ergonomic Wireless Mouse\",\n    \"description\": \"Rechargeable precision mouse with multi-device Bluetooth.\",\n    \"price\": \"79.99\",\n    \"stock_quantity\": 50,\n    \"image\": \"products/ckzZkof4s82MNcKwu0YOb6qwVfndXmRw37fTD8wn.png\",\n    \"image_url\": \"http://127.0.0.1:8000/storage/products/ckzZkof4s82MNcKwu0YOb6qwVfndXmRw37fTD8wn.png\",\n    \"category_id\": 1,\n    \"category\": {\n      \"id\": 1,\n      \"name\": \"Electronics\",\n      \"description\": \"Phones, computers, audio gear, and the cables and chargers that keep them running.\",\n      \"created_at\": \"2026-12-08T16:17:29.000000Z\",\n      \"updated_at\": \"2026-12-08T16:17:29.000000Z\"\n    },\n    \"created_at\": \"2026-12-08T16:19:40.000000Z\",\n    \"updated_at\": \"2026-12-08T16:19:40.000000Z\"\n  }\n}"
+            },
+            {
+              "name": "403 Regular user",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "name",
+                      "value": "Ergonomic Wireless Mouse",
+                      "type": "text"
+                    },
+                    {
+                      "key": "description",
+                      "value": "Rechargeable precision mouse with multi-device Bluetooth.",
+                      "type": "text"
+                    },
+                    {
+                      "key": "price",
+                      "value": "79.99",
+                      "type": "text"
+                    },
+                    {
+                      "key": "stock_quantity",
+                      "value": "50",
+                      "type": "text"
+                    },
+                    {
+                      "key": "category_id",
+                      "value": "{{category_id}}",
+                      "type": "text"
+                    },
+                    {
+                      "key": "image",
+                      "type": "file",
+                      "src": ""
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}/products",
+                  "host": ["{{base_url}}"],
+                  "path": ["products"]
+                }
+              },
+              "status": "Forbidden",
+              "code": 403,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"message\": \"You are not authorized to perform this action.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Product (Admin - PATCH JSON)",
+          "description": "PUT and PATCH reach the same handler. This request sends a partial JSON body; switching the method to PUT gives the same result.",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"price\": 84.99,\n  \"stock_quantity\": 35\n}"
+            },
+            "url": {
+              "raw": "{{base_url}}/products/{{product_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["products", "{{product_id}}"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "PATCH",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  },
+                  {
+                    "key": "Content-Type",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "raw",
+                  "raw": "{\n  \"price\": 84.99,\n  \"stock_quantity\": 35\n}"
+                },
+                "url": {
+                  "raw": "{{base_url}}/products/{{product_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["products", "{{product_id}}"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Product updated successfully.\",\n  \"data\": {\n    \"id\": 91,\n    \"name\": \"Ergonomic Wireless Mouse\",\n    \"description\": \"Rechargeable precision mouse with multi-device Bluetooth.\",\n    \"price\": \"84.99\",\n    \"stock_quantity\": 35,\n    \"image\": null,\n    \"image_url\": null,\n    \"category_id\": 1,\n    \"category\": {\n      \"id\": 1,\n      \"name\": \"Electronics\",\n      \"description\": \"Phones, computers, audio gear, and the cables and chargers that keep them running.\",\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    \"created_at\": \"2026-12-08T13:37:18.000000Z\",\n    \"updated_at\": \"2026-12-08T13:37:18.000000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Update Product Image (Admin - Multipart, _method=PATCH)",
+          "description": "A multipart form cannot send PUT or PATCH directly, so the form posts _method=PATCH. _method=PUT works the same way.",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "body": {
+              "mode": "formdata",
+              "formdata": [
+                {
+                  "key": "_method",
+                  "value": "PATCH",
+                  "type": "text"
+                },
+                {
+                  "key": "name",
+                  "value": "Ergonomic Wireless Mouse Pro",
+                  "type": "text"
+                },
+                {
+                  "key": "image",
+                  "type": "file",
+                  "description": "Replaces the stored image and deletes the previous file. Send remove_image=1 instead to clear it.",
+                  "src": ""
+                },
+                {
+                  "key": "remove_image",
+                  "value": "0",
+                  "type": "text",
+                  "disabled": true
+                }
+              ]
+            },
+            "url": {
+              "raw": "{{base_url}}/products/{{product_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["products", "{{product_id}}"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "body": {
+                  "mode": "formdata",
+                  "formdata": [
+                    {
+                      "key": "_method",
+                      "value": "PATCH",
+                      "type": "text"
+                    },
+                    {
+                      "key": "name",
+                      "value": "Ergonomic Wireless Mouse Pro",
+                      "type": "text"
+                    },
+                    {
+                      "key": "image",
+                      "type": "file",
+                      "src": ""
+                    },
+                    {
+                      "key": "remove_image",
+                      "value": "0",
+                      "type": "text",
+                      "disabled": true
+                    }
+                  ]
+                },
+                "url": {
+                  "raw": "{{base_url}}/products/{{product_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["products", "{{product_id}}"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Product updated successfully.\",\n  \"data\": {\n    \"id\": 92,\n    \"name\": \"Ergonomic Wireless Mouse Pro\",\n    \"description\": \"Rechargeable precision mouse with multi-device Bluetooth.\",\n    \"price\": \"79.99\",\n    \"stock_quantity\": 50,\n    \"image\": \"products/WMuWi5Njky2Oe4nPqodrTiQEB20UCV5feGx4Z8TN.png\",\n    \"image_url\": \"http://127.0.0.1:8000/storage/products/WMuWi5Njky2Oe4nPqodrTiQEB20UCV5feGx4Z8TN.png\",\n    \"category_id\": 1,\n    \"category\": {\n      \"id\": 1,\n      \"name\": \"Electronics\",\n      \"description\": \"Phones, computers, audio gear, and the cables and chargers that keep them running.\",\n      \"created_at\": \"2026-12-08T16:17:29.000000Z\",\n      \"updated_at\": \"2026-12-08T16:17:29.000000Z\"\n    },\n    \"created_at\": \"2026-12-08T16:19:40.000000Z\",\n    \"updated_at\": \"2026-12-08T16:19:40.000000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Delete Product (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/products/{{product_id}}",
+              "host": ["{{base_url}}"],
+              "path": ["products", "{{product_id}}"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/products/{{product_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["products", "{{product_id}}"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Product deleted successfully.\"\n}"
+            },
+            {
+              "name": "200 OK (again, before force)",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/products/{{product_id}}",
+                  "host": ["{{base_url}}"],
+                  "path": ["products", "{{product_id}}"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Product deleted successfully.\"\n}"
+            }
+          ]
+        },
+        {
+          "name": "List Trashed Products (Admin)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/products/trashed?per_page=15",
+              "host": ["{{base_url}}"],
+              "path": ["products", "trashed"],
+              "query": [
+                {
+                  "key": "per_page",
+                  "value": "15"
+                },
+                {
+                  "key": "cursor",
+                  "value": "",
+                  "disabled": true
+                }
+              ]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "GET",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/products/trashed?per_page=15",
+                  "host": ["{{base_url}}"],
+                  "path": ["products", "trashed"],
+                  "query": [
+                    {
+                      "key": "per_page",
+                      "value": "15"
+                    },
+                    {
+                      "key": "cursor",
+                      "value": "",
+                      "disabled": true
+                    }
+                  ]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Trashed products retrieved successfully.\",\n  \"data\": [\n    {\n      \"id\": 91,\n      \"name\": \"Ergonomic Wireless Mouse Pro\",\n      \"description\": \"Rechargeable precision mouse with multi-device Bluetooth.\",\n      \"price\": \"84.99\",\n      \"stock_quantity\": 35,\n      \"image\": null,\n      \"image_url\": null,\n      \"category_id\": 1,\n      \"category\": {\n        \"id\": 1,\n        \"name\": \"Electronics\",\n        \"description\": \"Phones, computers, audio gear, and the cables and chargers that keep them running.\",\n        \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n        \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n      },\n      \"created_at\": \"2026-12-08T13:37:18.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:18.000000Z\",\n      \"deleted_at\": \"2026-12-08T13:37:18.000000Z\"\n    }\n  ],\n  \"meta\": {\n    \"path\": \"/api/products/trashed\",\n    \"per_page\": 15,\n    \"next_cursor\": null,\n    \"next_page_url\": null,\n    \"prev_cursor\": null,\n    \"prev_page_url\": null\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Restore Product (Admin)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/products/{{product_id}}/restore",
+              "host": ["{{base_url}}"],
+              "path": ["products", "{{product_id}}", "restore"]
+            }
+          },
+          "response": [
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "POST",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/products/{{product_id}}/restore",
+                  "host": ["{{base_url}}"],
+                  "path": ["products", "{{product_id}}", "restore"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Product restored successfully.\",\n  \"data\": {\n    \"id\": 91,\n    \"name\": \"Ergonomic Wireless Mouse Pro\",\n    \"description\": \"Rechargeable precision mouse with multi-device Bluetooth.\",\n    \"price\": \"84.99\",\n    \"stock_quantity\": 35,\n    \"image\": null,\n    \"image_url\": null,\n    \"category_id\": 1,\n    \"category\": {\n      \"id\": 1,\n      \"name\": \"Electronics\",\n      \"description\": \"Phones, computers, audio gear, and the cables and chargers that keep them running.\",\n      \"created_at\": \"2026-12-08T13:37:10.000000Z\",\n      \"updated_at\": \"2026-12-08T13:37:10.000000Z\"\n    },\n    \"created_at\": \"2026-12-08T13:37:18.000000Z\",\n    \"updated_at\": \"2026-12-08T13:37:19.000000Z\"\n  }\n}"
+            }
+          ]
+        },
+        {
+          "name": "Force Delete Product (Admin)",
+          "request": {
+            "method": "DELETE",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/products/{{product_id}}/force",
+              "host": ["{{base_url}}"],
+              "path": ["products", "{{product_id}}", "force"]
+            }
+          },
+          "response": [
+            {
+              "name": "422 Not deleted yet",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/products/{{product_id}}/force",
+                  "host": ["{{base_url}}"],
+                  "path": ["products", "{{product_id}}", "force"]
+                }
+              },
+              "status": "Unprocessable Content",
+              "code": 422,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": false,\n  \"message\": \"Product is not deleted.\"\n}"
+            },
+            {
+              "name": "200 OK",
+              "originalRequest": {
+                "method": "DELETE",
+                "header": [
+                  {
+                    "key": "Accept",
+                    "value": "application/json"
+                  }
+                ],
+                "url": {
+                  "raw": "{{base_url}}/products/{{product_id}}/force",
+                  "host": ["{{base_url}}"],
+                  "path": ["products", "{{product_id}}", "force"]
+                }
+              },
+              "status": "OK",
+              "code": 200,
+              "header": [
+                {
+                  "key": "Content-Type",
+                  "value": "application/json"
+                },
+                {
+                  "key": "X-Content-Type-Options",
+                  "value": "nosniff"
+                }
+              ],
+              "_postman_previewlanguage": "json",
+              "body": "{\n  \"success\": true,\n  \"message\": \"Product deleted successfully.\"\n}"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
+
