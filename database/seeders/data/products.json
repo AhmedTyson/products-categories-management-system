@@ -1,0 +1,632 @@
+[
+    {
+        "name": "Aria Wireless Noise-Cancelling Headphones",
+        "category": "Electronics",
+        "description": "Over-ear Bluetooth headphones with adaptive noise cancellation and 35 hours of playback on a single charge.",
+        "price": 249,
+        "stock": 42
+    },
+    {
+        "name": "Pulse 75 Mechanical Keyboard",
+        "category": "Electronics",
+        "description": "Compact 75% mechanical keyboard with hot-swappable switches, PBT keycaps, and a USB-C connection.",
+        "price": 119.5,
+        "stock": 65
+    },
+    {
+        "name": "Nimbus 27-Inch QHD Monitor",
+        "category": "Electronics",
+        "description": "27-inch QHD display with a 165 Hz refresh rate, a height-adjustable stand, and a built-in USB hub.",
+        "price": 329,
+        "stock": 18
+    },
+    {
+        "name": "Fold 65W GaN Charger",
+        "category": "Electronics",
+        "description": "Three-port gallium nitride charger that powers a laptop, a phone, and earbuds at the same time.",
+        "price": 49.99,
+        "stock": 150
+    },
+    {
+        "name": "Orbit Wireless Mouse",
+        "category": "Electronics",
+        "description": "Ergonomic wireless mouse with silent switches and a rechargeable battery rated for 70 days.",
+        "price": 34.95,
+        "stock": 210
+    },
+    {
+        "name": "Studio USB Condenser Microphone",
+        "category": "Electronics",
+        "description": "Cardioid condenser microphone with a built-in headphone amp, made for calls and home recording.",
+        "price": 89,
+        "stock": 55
+    },
+    {
+        "name": "Trail Mini Bluetooth Speaker",
+        "category": "Electronics",
+        "description": "Pocket speaker with a waterproof shell, twelve hours of playback, and a strap for handlebars.",
+        "price": 59,
+        "stock": 96
+    },
+    {
+        "name": "Vault 1TB Portable SSD",
+        "category": "Electronics",
+        "description": "Palm-sized solid state drive with USB 3.2 transfer speeds up to 1050 MB/s.",
+        "price": 109,
+        "stock": 74
+    },
+    {
+        "name": "Lumen Smart Desk Lamp",
+        "category": "Electronics",
+        "description": "Adjustable LED desk lamp with warm-to-cool tuning, a USB charging port, and touch controls.",
+        "price": 45.5,
+        "stock": 130
+    },
+    {
+        "name": "Beacon Mesh Wi-Fi Router",
+        "category": "Electronics",
+        "description": "Dual-band mesh router covering up to 180 square metres, set up from a phone in a few minutes.",
+        "price": 139,
+        "stock": 0
+    },
+    {
+        "name": "Merino Crew Socks, Three Pack",
+        "category": "Clothing",
+        "description": "Soft merino blend socks with a cushioned footbed and a reinforced heel for everyday wear.",
+        "price": 24,
+        "stock": 180
+    },
+    {
+        "name": "Heavyweight Cotton T-Shirt",
+        "category": "Clothing",
+        "description": "Boxy-fit tee in 220 gsm combed cotton, garment dyed so the colour holds after washing.",
+        "price": 32,
+        "stock": 240
+    },
+    {
+        "name": "Rain Shell Jacket",
+        "category": "Clothing",
+        "description": "Packable waterproof shell with taped seams and a hood that stows into the collar.",
+        "price": 128,
+        "stock": 36
+    },
+    {
+        "name": "Slim Chino Trousers",
+        "category": "Clothing",
+        "description": "Stretch cotton chinos with a tapered leg and a hidden zip pocket.",
+        "price": 68,
+        "stock": 88
+    },
+    {
+        "name": "Leather Chelsea Boots",
+        "category": "Clothing",
+        "description": "Full-grain leather boots with elastic side panels and a commando rubber sole.",
+        "price": 175,
+        "stock": 22
+    },
+    {
+        "name": "Quilted Liner Vest",
+        "category": "Clothing",
+        "description": "Lightweight quilted vest that layers under a coat or wears alone on cool mornings.",
+        "price": 74.5,
+        "stock": 64
+    },
+    {
+        "name": "Organic Cotton Hoodie",
+        "category": "Clothing",
+        "description": "Brushed-back fleece hoodie in organic cotton with a double-layer hood.",
+        "price": 58,
+        "stock": 120
+    },
+    {
+        "name": "Long Sleeve Linen Shirt",
+        "category": "Clothing",
+        "description": "Breathable washed linen shirt with a relaxed collar, cut for warm weather.",
+        "price": 62,
+        "stock": 75
+    },
+    {
+        "name": "Five-Inch Running Shorts",
+        "category": "Clothing",
+        "description": "Lightweight running shorts with a liner, a zip pocket, and reflective trim.",
+        "price": 38,
+        "stock": 140
+    },
+    {
+        "name": "Ribbed Wool Beanie",
+        "category": "Clothing",
+        "description": "Ribbed merino beanie with a folded cuff that keeps its shape through the winter.",
+        "price": 26,
+        "stock": 200
+    },
+    {
+        "name": "Clean Architecture in Practice",
+        "category": "Books",
+        "description": "A practical handbook on modular backend architecture, dependency rules, and long-term maintainability.",
+        "price": 39.95,
+        "stock": 60
+    },
+    {
+        "name": "The Cartographer's Daughter",
+        "category": "Books",
+        "description": "A novel about a mapmaker and his family in a coastal town, and the storm that rearranges it.",
+        "price": 16.99,
+        "stock": 95
+    },
+    {
+        "name": "Practical SQL for Analysts",
+        "category": "Books",
+        "description": "Query patterns, window functions, and performance habits for people who work with data every day.",
+        "price": 44,
+        "stock": 40
+    },
+    {
+        "name": "A Short History of Coffee",
+        "category": "Books",
+        "description": "How a shrub from the Ethiopian highlands became the world's morning habit.",
+        "price": 14.5,
+        "stock": 110
+    },
+    {
+        "name": "Designing Interfaces, Second Edition",
+        "category": "Books",
+        "description": "Interaction patterns and layout principles for desktop and mobile software.",
+        "price": 52,
+        "stock": 28
+    },
+    {
+        "name": "Salt, Smoke, and Time",
+        "category": "Books",
+        "description": "Recipes and techniques for curing, smoking, and preserving food at home.",
+        "price": 28,
+        "stock": 66
+    },
+    {
+        "name": "The Quiet Ledger",
+        "category": "Books",
+        "description": "A detective story set in an accounting firm where the numbers stop adding up.",
+        "price": 12.99,
+        "stock": 130
+    },
+    {
+        "name": "Learning to Sail",
+        "category": "Books",
+        "description": "A beginner's guide to rigging, points of sail, and handling a small keelboat.",
+        "price": 22,
+        "stock": 34
+    },
+    {
+        "name": "Modern PHP Patterns",
+        "category": "Books",
+        "description": "Composition, value objects, and boundary design in contemporary PHP applications.",
+        "price": 36,
+        "stock": 52
+    },
+    {
+        "name": "Letters from the Northern Line",
+        "category": "Books",
+        "description": "Collected correspondence between two architects working on opposite coasts.",
+        "price": 19.95,
+        "stock": 47
+    },
+    {
+        "name": "Stainless Pour-Over Kettle",
+        "category": "Home & Kitchen",
+        "description": "Gooseneck one-litre kettle with a precision thermometer for manual coffee brewing.",
+        "price": 58,
+        "stock": 45
+    },
+    {
+        "name": "Cast Iron Skillet, 12-Inch",
+        "category": "Home & Kitchen",
+        "description": "Pre-seasoned cast iron pan that moves from hob to oven and holds heat evenly.",
+        "price": 42,
+        "stock": 70
+    },
+    {
+        "name": "Ceramic Dinner Plate Set",
+        "category": "Home & Kitchen",
+        "description": "Four stoneware plates with a reactive glaze, dishwasher and microwave safe.",
+        "price": 64,
+        "stock": 38
+    },
+    {
+        "name": "Bamboo Cutting Board",
+        "category": "Home & Kitchen",
+        "description": "End-grain bamboo board with a juice groove and side handles.",
+        "price": 29,
+        "stock": 120
+    },
+    {
+        "name": "Glass Food Storage Set",
+        "category": "Home & Kitchen",
+        "description": "Six borosilicate containers with clip lids that go from fridge to oven.",
+        "price": 46.5,
+        "stock": 85
+    },
+    {
+        "name": "Burr Coffee Grinder",
+        "category": "Home & Kitchen",
+        "description": "Conical burr grinder with eighteen settings, from espresso fine to French press coarse.",
+        "price": 96,
+        "stock": 26
+    },
+    {
+        "name": "Cotton Waffle Bath Towels",
+        "category": "Home & Kitchen",
+        "description": "Quick-drying waffle-weave towels in long-staple cotton, sold as a set of four.",
+        "price": 54,
+        "stock": 92
+    },
+    {
+        "name": "Sous Vide Immersion Circulator",
+        "category": "Home & Kitchen",
+        "description": "Clip-on circulator that holds water within half a degree, controlled from an app.",
+        "price": 118,
+        "stock": 19
+    },
+    {
+        "name": "Olive Wood Serving Board",
+        "category": "Home & Kitchen",
+        "description": "Hand-finished olive wood board for cheese, bread, and charcuterie.",
+        "price": 38,
+        "stock": 60
+    },
+    {
+        "name": "Vacuum Insulated Carafe",
+        "category": "Home & Kitchen",
+        "description": "One-litre thermal carafe that keeps coffee hot for six hours without a hotplate.",
+        "price": 49,
+        "stock": 48
+    },
+    {
+        "name": "Insulated Water Bottle, 1 Litre",
+        "category": "Sports & Outdoors",
+        "description": "Double-wall stainless bottle that keeps drinks cold for 24 hours and hot for 12.",
+        "price": 29.99,
+        "stock": 150
+    },
+    {
+        "name": "Adjustable Dumbbell Pair",
+        "category": "Sports & Outdoors",
+        "description": "Two dumbbells that adjust from 2.5 to 24 kg with a twist of the handle.",
+        "price": 299,
+        "stock": 12
+    },
+    {
+        "name": "Trail Running Shoes",
+        "category": "Sports & Outdoors",
+        "description": "Grippy lugged outsole and a rock plate for mixed terrain over long distances.",
+        "price": 145,
+        "stock": 44
+    },
+    {
+        "name": "Two-Person Backpacking Tent",
+        "category": "Sports & Outdoors",
+        "description": "Freestanding three-season tent weighing 1.9 kg, with two doors and two vestibules.",
+        "price": 349,
+        "stock": 8
+    },
+    {
+        "name": "Firm Foam Roller",
+        "category": "Sports & Outdoors",
+        "description": "High-density foam roller for post-run recovery and mobility work.",
+        "price": 32,
+        "stock": 105
+    },
+    {
+        "name": "Natural Rubber Yoga Mat, 6mm",
+        "category": "Sports & Outdoors",
+        "description": "Non-slip natural rubber mat with a cushioned 6 mm profile and a carry strap.",
+        "price": 68,
+        "stock": 90
+    },
+    {
+        "name": "Collapsible Trekking Poles, Pair",
+        "category": "Sports & Outdoors",
+        "description": "Aluminium poles with cork grips and quick-lock adjustment that pack down short.",
+        "price": 89,
+        "stock": 36
+    },
+    {
+        "name": "Speed Jump Rope",
+        "category": "Sports & Outdoors",
+        "description": "Ball-bearing speed rope with an adjustable cable and knurled handles.",
+        "price": 18.5,
+        "stock": 175
+    },
+    {
+        "name": "Resistance Band Set",
+        "category": "Sports & Outdoors",
+        "description": "Five latex bands from light to extra heavy, with a door anchor and handles.",
+        "price": 26,
+        "stock": 130
+    },
+    {
+        "name": "400 Lumen Rechargeable Headlamp",
+        "category": "Sports & Outdoors",
+        "description": "Rechargeable headlamp with a red night mode and a lock to stop accidental drain.",
+        "price": 39,
+        "stock": 82
+    },
+    {
+        "name": "Gentle Gel Cleanser",
+        "category": "Beauty & Personal Care",
+        "description": "Fragrance-free gel cleanser for daily use on sensitive skin.",
+        "price": 22,
+        "stock": 160
+    },
+    {
+        "name": "Vitamin C Serum",
+        "category": "Beauty & Personal Care",
+        "description": "Ten percent vitamin C serum with ferulic acid, in an opaque pump bottle.",
+        "price": 38,
+        "stock": 95
+    },
+    {
+        "name": "Daily Mineral Sunscreen SPF 50",
+        "category": "Beauty & Personal Care",
+        "description": "Lightweight zinc oxide sunscreen that leaves no white cast on deeper skin tones.",
+        "price": 28,
+        "stock": 140
+    },
+    {
+        "name": "Argan Oil Hair Mask",
+        "category": "Beauty & Personal Care",
+        "description": "Weekly treatment for dry ends, made with argan and jojoba oils.",
+        "price": 24,
+        "stock": 88
+    },
+    {
+        "name": "Stainless Safety Razor",
+        "category": "Beauty & Personal Care",
+        "description": "Double-edge safety razor with a textured handle and ten replacement blades.",
+        "price": 45,
+        "stock": 52
+    },
+    {
+        "name": "Cedar Beard Balm",
+        "category": "Beauty & Personal Care",
+        "description": "Conditioning balm with shea butter and a cedar and vetiver scent.",
+        "price": 19,
+        "stock": 120
+    },
+    {
+        "name": "Bamboo Toothbrush, Four Pack",
+        "category": "Beauty & Personal Care",
+        "description": "Medium-bristle toothbrushes with plant-based handles.",
+        "price": 12,
+        "stock": 210
+    },
+    {
+        "name": "Hydrating Body Lotion",
+        "category": "Beauty & Personal Care",
+        "description": "Fragrance-free lotion with ceramides for dry skin, in a one-litre pump.",
+        "price": 26,
+        "stock": 130
+    },
+    {
+        "name": "Kaolin Clay Face Mask",
+        "category": "Beauty & Personal Care",
+        "description": "Kaolin and charcoal mask for oily skin, used once or twice a week.",
+        "price": 21,
+        "stock": 75
+    },
+    {
+        "name": "Travel Nail Care Kit",
+        "category": "Beauty & Personal Care",
+        "description": "Glass file, cuticle pusher, and clippers in a canvas roll.",
+        "price": 18,
+        "stock": 96
+    },
+    {
+        "name": "Settlers of the Valley Board Game",
+        "category": "Toys & Games",
+        "description": "A trading and settlement game for three to four players, roughly ninety minutes a session.",
+        "price": 54,
+        "stock": 40
+    },
+    {
+        "name": "Wooden Building Blocks, 100 Pieces",
+        "category": "Toys & Games",
+        "description": "Hardwood blocks in natural and stained finishes, packed in a cotton bag.",
+        "price": 39,
+        "stock": 65
+    },
+    {
+        "name": "Remote Control Rally Car",
+        "category": "Toys & Games",
+        "description": "One-sixteenth scale rally car with a 25-minute battery and a spare set of tyres.",
+        "price": 79,
+        "stock": 30
+    },
+    {
+        "name": "1000-Piece Landscape Puzzle",
+        "category": "Toys & Games",
+        "description": "Ribbon-cut puzzle of a mountain lake, with a poster for reference.",
+        "price": 22,
+        "stock": 110
+    },
+    {
+        "name": "Marble Run Starter Set",
+        "category": "Toys & Games",
+        "description": "Eighty-piece marble run with wooden tracks and glass marbles.",
+        "price": 46,
+        "stock": 55
+    },
+    {
+        "name": "Medium Plush Fox",
+        "category": "Toys & Games",
+        "description": "Soft-touch plush fox with embroidered eyes, machine washable.",
+        "price": 24,
+        "stock": 140
+    },
+    {
+        "name": "Folding Wooden Chess Set",
+        "category": "Toys & Games",
+        "description": "Folding chess set with weighted pieces that store inside the board.",
+        "price": 34,
+        "stock": 70
+    },
+    {
+        "name": "Watercolour Paint Set",
+        "category": "Toys & Games",
+        "description": "Twenty-four pans with two brushes and a pad of watercolour paper.",
+        "price": 28,
+        "stock": 85
+    },
+    {
+        "name": "Harbour Rats Card Game",
+        "category": "Toys & Games",
+        "description": "A fast trick-taking card game for two to five players, ten minutes a round.",
+        "price": 16,
+        "stock": 150
+    },
+    {
+        "name": "Magnetic Tiles, 60 Pieces",
+        "category": "Toys & Games",
+        "description": "Magnetic building tiles for ages three and up, in six translucent colours.",
+        "price": 49,
+        "stock": 60
+    },
+    {
+        "name": "A5 Dot Grid Notebook",
+        "category": "Office Supplies",
+        "description": "Lay-flat notebook with 160 pages of 100 gsm dot grid paper and an elastic closure.",
+        "price": 18,
+        "stock": 220
+    },
+    {
+        "name": "Black Gel Pens, Ten Pack",
+        "category": "Office Supplies",
+        "description": "Quick-drying 0.5 mm gel pens with a rubber grip.",
+        "price": 14,
+        "stock": 300
+    },
+    {
+        "name": "Bamboo Desk Organiser",
+        "category": "Office Supplies",
+        "description": "Three-tier bamboo tray for documents, pens, and a phone.",
+        "price": 36,
+        "stock": 78
+    },
+    {
+        "name": "A4 Expanding Document Folder",
+        "category": "Office Supplies",
+        "description": "Folder with twelve tabbed pockets and a carry handle.",
+        "price": 15.5,
+        "stock": 140
+    },
+    {
+        "name": "Magnetic Whiteboard, 90 by 60 cm",
+        "category": "Office Supplies",
+        "description": "Dry-erase board with an aluminium frame and a pen tray.",
+        "price": 44,
+        "stock": 34
+    },
+    {
+        "name": "Thermal Label Printer",
+        "category": "Office Supplies",
+        "description": "Label printer for address and file labels, connected over USB.",
+        "price": 89,
+        "stock": 21
+    },
+    {
+        "name": "Ergonomic Footrest",
+        "category": "Office Supplies",
+        "description": "Adjustable footrest with a textured surface and three tilt positions.",
+        "price": 42,
+        "stock": 56
+    },
+    {
+        "name": "Heavy Duty Stapler",
+        "category": "Office Supplies",
+        "description": "Metal stapler that takes up to 100 sheets, with a rear-loading magazine.",
+        "price": 28,
+        "stock": 64
+    },
+    {
+        "name": "Weekly Desk Planner Pad",
+        "category": "Office Supplies",
+        "description": "Tear-off weekly planner with space for notes and priorities.",
+        "price": 11,
+        "stock": 190
+    },
+    {
+        "name": "A4 Printer Paper, 500 Sheets",
+        "category": "Office Supplies",
+        "description": "80 gsm white copier paper packed in a resealable ream.",
+        "price": 8.5,
+        "stock": 400
+    },
+    {
+        "name": "Grain-Free Dog Food, 12 kg",
+        "category": "Pet Supplies",
+        "description": "Salmon and sweet potato kibble for adult dogs, with added glucosamine.",
+        "price": 64,
+        "stock": 48
+    },
+    {
+        "name": "Orthopaedic Dog Bed",
+        "category": "Pet Supplies",
+        "description": "Memory foam bed with a washable cover, sized for medium breeds.",
+        "price": 89,
+        "stock": 26
+    },
+    {
+        "name": "Braided Rope Tug Toy",
+        "category": "Pet Supplies",
+        "description": "Cotton rope toy with knots at both ends for tug and fetch.",
+        "price": 12,
+        "stock": 180
+    },
+    {
+        "name": "Clumping Cat Litter, 10 Litre",
+        "category": "Pet Supplies",
+        "description": "Low-dust clumping litter that forms firm clumps and controls odour.",
+        "price": 18,
+        "stock": 95
+    },
+    {
+        "name": "Shallow Ceramic Cat Bowl",
+        "category": "Pet Supplies",
+        "description": "Wide ceramic bowl that keeps whiskers clear, dishwasher safe.",
+        "price": 16,
+        "stock": 120
+    },
+    {
+        "name": "Reflective Dog Lead",
+        "category": "Pet Supplies",
+        "description": "Two-metre lead with reflective stitching and a padded handle.",
+        "price": 24,
+        "stock": 105
+    },
+    {
+        "name": "Timothy Hay, 5 kg",
+        "category": "Pet Supplies",
+        "description": "Dust-extracted hay for small pets, packed in a ventilated bag.",
+        "price": 22,
+        "stock": 60
+    },
+    {
+        "name": "Sisal Cat Scratching Post",
+        "category": "Pet Supplies",
+        "description": "Sisal-wrapped post with a stable base and a dangling toy.",
+        "price": 38,
+        "stock": 44
+    },
+    {
+        "name": "No-Pull Dog Harness",
+        "category": "Pet Supplies",
+        "description": "Front-clip harness that discourages pulling, with four adjustment points.",
+        "price": 34,
+        "stock": 72
+    },
+    {
+        "name": "Slow Feeder Bowl",
+        "category": "Pet Supplies",
+        "description": "Maze-pattern bowl that slows eating and helps prevent bloating.",
+        "price": 14,
+        "stock": 150
+    }
+]

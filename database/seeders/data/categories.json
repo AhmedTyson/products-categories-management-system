@@ -1,0 +1,50 @@
+[
+    {
+        "name": "Electronics",
+        "description": "Phones, computers, audio gear, and the cables and chargers that keep them running."
+    },
+    {
+        "name": "Clothing",
+        "description": "Everyday apparel, outerwear, and footwear for men and women."
+    },
+    {
+        "name": "Books",
+        "description": "Fiction, non-fiction, and technical titles in print and paperback."
+    },
+    {
+        "name": "Home & Kitchen",
+        "description": "Cookware, small appliances, storage, and everyday home essentials."
+    },
+    {
+        "name": "Sports & Outdoors",
+        "description": "Training equipment, outdoor gear, and fitness accessories."
+    },
+    {
+        "name": "Beauty & Personal Care",
+        "description": "Skincare, haircare, and grooming products for daily routines."
+    },
+    {
+        "name": "Toys & Games",
+        "description": "Board games, building sets, and gifts for children of every age."
+    },
+    {
+        "name": "Office Supplies",
+        "description": "Notebooks, pens, desk organisers, and printer consumables."
+    },
+    {
+        "name": "Pet Supplies",
+        "description": "Food, bedding, and enrichment for dogs, cats, and small pets."
+    },
+    {
+        "name": "Grocery",
+        "description": "Pantry staples, coffee, snacks, and household food basics."
+    },
+    {
+        "name": "Garden & Outdoor",
+        "description": "Planters, hand tools, and furniture for balconies and gardens."
+    },
+    {
+        "name": "Tools & Hardware",
+        "description": "Hand tools, power tool accessories, and workshop hardware."
+    }
+]
