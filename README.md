@@ -60,6 +60,12 @@ Listing parameters: `per_page` (1 to 100, default 15), `cursor` (the opaque `met
 
 `GET /categories/{id}?include=products` adds up to 50 of the category's products.
 
+## How a request is handled
+
+Every endpoint takes the same path: route and named throttle, `auth:api` plus the token-version check, the policy behind the controller's `#[Authorize]` attribute, a form request for validation, a controller that calls one service method, a resource that shapes the record, and `ApiResponse` for the envelope. Listings go through `CatalogCache`: five minutes fresh, fifteen stale, thrown away by one version key on any write.
+
+[docs/architecture.md](docs/architecture.md) follows that flow step by step, names the file behind each step, and lists how every exception becomes a status code.
+
 ## Beyond the requirements
 
 - Soft deletes, trash view, restore and permanent delete.
@@ -110,6 +116,70 @@ Mail goes out over SMTP with a Gmail app password (placeholders in `.env.example
 
 - Admin: `admin@example.com` / `Admin@1234`
 - User: `user@example.com` / `User@1234`
+
+The catalog that gets seeded lives in `database/seeders/data/categories.json` and `database/seeders/data/products.json`. The seeders only read those files, so adding a product or a category is a JSON edit.
+
+## Queues
+
+Mail is queued on Redis and sent by a worker, so registering or asking for a password reset returns before the mail leaves. The retry policy lives on the queued classes (`#[Tries(3)]`, `#[Backoff(10, 60, 300)]`), so the worker needs no options of its own.
+
+```bash
+php artisan queue:work
+```
+
+The worker has to keep running in production. Without it the mail waits in Redis and nothing is sent. Supervisor keeps it alive:
+
+```ini
+[program:products-categories-api-worker]
+command=php /var/www/products-categories-api/artisan queue:work --max-time=3600
+directory=/var/www/products-categories-api
+autostart=true
+autorestart=true
+stopasgroup=true
+killasgroup=true
+numprocs=1
+redirect_stderr=true
+stdout_logfile=/var/www/products-categories-api/storage/logs/worker.log
+stopwaitsecs=3600
+```
+
+A job that keeps failing is written to `failed_jobs`: `php artisan queue:failed` lists them, `php artisan queue:retry all` retries them, and `queue:prune-failed` runs daily from `routes/console.php` so the table does not grow forever.
+
+## Deployment
+
+The settings that change behaviour in production, and why:
+
+```dotenv
+APP_ENV=production
+APP_DEBUG=false
+LOG_STACK=daily
+LOG_LEVEL=warning
+LOG_DAILY_DAYS=14
+```
+
+`APP_DEBUG=false` is the one that matters most: with it on, a 500 answers with the exception message, class, file, line and full trace. With it off, a 500 answers `{"success": false, "message": "Server Error"}` and the detail goes to the log only. `LOG_STACK=daily` writes `storage/logs/laravel-YYYY-MM-DD.log` and deletes files older than `LOG_DAILY_DAYS`; the default `single` writes one file that only grows.
+
+Then cache the framework's boot work. Run all four after any change to config, routes or listeners, so the worker picks up the new code too:
+
+```bash
+php artisan config:cache
+php artisan route:cache
+php artisan event:cache
+php artisan queue:restart
+```
+
+The worker log does not rotate by itself. The Supervisor snippet above sends its output to `storage/logs/worker.log` and nothing trims that file, so give it a logrotate rule:
+
+```
+/var/www/products-categories-api/storage/logs/*.log {
+    weekly
+    rotate 8
+    compress
+    missingok
+    notifempty
+    copytruncate
+}
+```
 
 ## Postman
 
